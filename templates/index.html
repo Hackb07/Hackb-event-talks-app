@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Dashboard</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database animate-pulse"></i>
+                </div>
+                <div>
+                    <h1>BigQuery Release Notes</h1>
+                    <p class="subtitle">Track and share Google Cloud BigQuery updates in real-time</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-refresh" class="btn btn-primary" title="Refresh Release Notes">
+                    <i id="refresh-icon" class="fa-solid fa-rotate"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Counter & Toolbar -->
+        <div class="dashboard-controls">
+            <!-- Search & Filters -->
+            <div class="search-filter-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search updates...">
+                    <button id="clear-search" class="clear-btn" style="display: none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                
+                <div class="filter-group" id="filter-container">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="Feature">Features</button>
+                    <button class="filter-btn" data-type="Issue">Issues</button>
+                    <button class="filter-btn" data-type="Deprecated">Deprecated</button>
+                    <button class="filter-btn" data-type="other">Others</button>
+                </div>
+            </div>
+
+            <!-- Stats & Status -->
+            <div class="status-bar">
+                <span id="update-count" class="badge-count">Loading updates...</span>
+                <span id="last-updated" class="last-updated-text"></span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="content-main">
+            <!-- Error Banner -->
+            <div id="error-banner" class="banner error-banner" style="display: none;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="error-message">Failed to load release notes.</span>
+                <button onclick="dismissError()" class="close-banner-btn">&times;</button>
+            </div>
+
+            <!-- Warning Banner -->
+            <div id="warning-banner" class="banner warning-banner" style="display: none;">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="warning-message"></span>
+                <button onclick="dismissWarning()" class="close-banner-btn">&times;</button>
+            </div>
+
+            <!-- Release Notes Grid -->
+            <div id="notes-grid" class="notes-grid">
+                <!-- Skeleton Loading Cards -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <i class="fa-solid fa-search-minus empty-icon"></i>
+                <h3>No release notes found</h3>
+                <p>Try adjusting your search query or filters to find what you are looking for.</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>BigQuery Release Notes Feeder &bull; Powering data analytics updates</p>
+        </footer>
+    </div>
+
+    <!-- Tweet Customizer Modal -->
+    <div id="tweet-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-brands fa-x-twitter"></i> Customize Your Tweet</h3>
+                <button id="modal-close" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label for="tweet-textarea">Review and refine your update text:</label>
+                <div class="textarea-wrapper">
+                    <textarea id="tweet-textarea" rows="5" maxlength="280"></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span>/280
+                    </div>
+                </div>
+                <div class="tweet-preview-tips">
+                    <p><i class="fa-solid fa-lightbulb"></i> Auto-includes Google Cloud Release Notes link and #BigQuery tags.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button id="modal-tweet-btn" class="btn btn-tweet">
+                    <i class="fa-brands fa-x-twitter"></i> Share on X
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
